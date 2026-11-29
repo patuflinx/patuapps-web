@@ -1,0 +1,8 @@
+# Configuración de Apache en el hosting de Webempresa (patuapps.es).
+# La redirección de http a https la hace el propio servidor; aquí no hace falta.
+
+# Archivos internos que no deben poder abrirse desde la web:
+# el estado de sincronización de la GitHub Action de FTP y la cuota del FTP.
+<FilesMatch "^\.(ftp-deploy-sync-state\.json|ftpquota)$">
+    Require all denied
+</FilesMatch>
