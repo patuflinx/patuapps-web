@@ -6,7 +6,8 @@ Esta guía es para poder ampliarla sin contexto previo.
 
 - Repositorio: https://github.com/patuflinx/patuapps-web (público, rama `main`). En este Mac, `gh` está en `~/.local/bin/gh` con sesión iniciada.
 - Carpeta local: `~/Library/Mobile Documents/com~apple~CloudDocs/Claude/PatuApps-web`.
-- Publicada con GitHub Pages en https://patuflinx.github.io/patuapps-web/. Cada `git push` a `main` la actualiza en uno o dos minutos.
+- Publicada en **https://patuapps.es**, en el hosting del dominio. Cada `git push` a `main` lanza la GitHub Action `.github/workflows/deploy-ftp.yml`, que sube por FTP solo los archivos cambiados. Los datos del FTP están en los secretos del repositorio (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`) y la carpeta, en la variable `FTP_SERVER_DIR`. Nunca los escribas en el código.
+- Copia antigua en GitHub Pages: https://patuflinx.github.io/patuapps-web/.
 - Idioma de la web: español.
 - Tecnología: HTML, CSS y JS estáticos. No hay dependencias, `npm` ni paso de compilación.
 - Proyecto de KeBuy (la app): `../KeBuy`. Proyecto de KeMenjo: `../KeMenjo`. Proyecto de Mi Eléctrico: `../Mi Electrico`.
@@ -83,8 +84,8 @@ Abre http://localhost:8765 y revisa el resultado a 1280 px y a 390 px de ancho.
 ## Pendiente
 
 - `contactEmail` sigue siendo provisional (`hola@patuapps.com`) hasta tener un correo real.
-- Dominio propio: pendiente. Se configura en GitHub, en Settings → Pages → Custom domain, más un CNAME en el DNS. Al cambiarlo, actualiza las URL de App Store Connect.
-- URL actuales para App Store Connect:
-  - Privacidad de KeBuy: https://patuflinx.github.io/patuapps-web/kebuy/privacidad.html
-  - Soporte de KeBuy: https://patuflinx.github.io/patuapps-web/kebuy/soporte.html
-  - En general: `https://patuflinx.github.io/patuapps-web/<id>/privacidad.html` y `…/<id>/soporte.html`.
+- Cuando patuapps.es funcione con HTTPS, cambia en App Store Connect las URL antiguas de GitHub Pages por las nuevas y decide si desactivar GitHub Pages.
+- URL para App Store Connect:
+  - Privacidad de KeBuy: https://patuapps.es/kebuy/privacidad.html
+  - Soporte de KeBuy: https://patuapps.es/kebuy/soporte.html
+  - En general: `https://patuapps.es/<id>/privacidad.html` y `…/<id>/soporte.html`.
