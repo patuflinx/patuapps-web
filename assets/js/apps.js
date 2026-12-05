@@ -65,7 +65,21 @@ window.PATU = {
       status: "soon", // "soon" = Muy pronto · "live" = Disponible · "private" = Uso privado
       appStoreUrl: "",
     },
+    {
+      id: "podcastexpress",
+      name: "Podcast Express",
+      tagline: "De tu voz al episodio.",
+      description:
+        "Graba tu podcast con el iPhone y déjalo listo de un toque: sin silencios ni toses, volumen igualado, intro, notas y publicación. Con el tiempo de grabación en el Apple Watch.",
+      icon: "podcastexpress/img/podcastexpress-icon.png",
+      url: "podcastexpress/",
+      accent: "#A50044",
+      accentSoft: "#FBE3EC",
+      platforms: ["iPhone", "Apple Watch"],
+      status: "soon", // "soon" = Muy pronto · "live" = Disponible · "private" = Uso privado
+      appStoreUrl: "",
+    },
   ],
   // Huecos visibles en la portada para las próximas apps.
-  upcoming: 1,
+  upcoming: 0,
 };

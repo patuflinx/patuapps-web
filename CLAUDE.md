@@ -10,7 +10,7 @@ Esta guía es para poder ampliarla sin contexto previo.
 - Copia antigua en GitHub Pages: https://patuflinx.github.io/patuapps-web/.
 - Idioma de la web: español.
 - Tecnología: HTML, CSS y JS estáticos. No hay dependencias, `npm` ni paso de compilación.
-- Proyecto de KeBuy (la app): `../KeBuy`. Proyecto de KeMenjo: `../KeMenjo`. Proyecto de Mi Eléctrico: `../Mi Electrico`.
+- Proyecto de KeBuy (la app): `../KeBuy`. Proyecto de KeMenjo: `../KeMenjo`. Proyecto de Mi Eléctrico: `../Mi Electrico`. Proyecto de Podcast Express: `../Podcast Express`.
 
 ## Estructura
 
@@ -20,7 +20,7 @@ assets/css/site.css     Sistema de diseño común: tokens, modo oscuro, botones,
 assets/js/apps.js       Catálogo de apps (window.PATU) y correo de contacto  ← fuente única de datos
 assets/js/site.js       Pinta cabecera, pie, catálogo y animaciones a partir de apps.js
 assets/img/             Logo de PatuApps
-<app>/                  Una carpeta por app (hoy: kebuy/, miabono/, kemenjo/ y mielectrico/)
+<app>/                  Una carpeta por app (hoy: kebuy/, miabono/, kemenjo/, mielectrico/ y podcastexpress/)
   index.html            Página promocional
   privacidad.html       Política de privacidad (URL obligatoria en App Store Connect)
   soporte.html          Soporte (URL obligatoria en App Store Connect)
