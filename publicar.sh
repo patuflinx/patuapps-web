@@ -79,7 +79,7 @@ printf 'machine %s login %s password %s\n' "$SERVIDOR" "$USUARIO" "$CLAVE" > "$N
 unset CLAVE
 
 BASE="ftp://$SERVIDOR/${CARPETA}"
-CURL=(curl --silent --show-error --fail --ssl-reqd --netrc-file "$NETRC" --ftp-create-dirs --retry 2)
+CURL=(curl --silent --show-error --fail --ssl-reqd --netrc-file "$NETRC" --ftp-create-dirs)
 
 url() { printf '%s' "$1" | sed 's/ /%20/g'; }
 
@@ -91,8 +91,19 @@ fi
 
 # --- Subir y borrar -------------------------------------------------------
 ERRORES=0
+subir() {  # $1 archivo; reintenta con pausa y, si falla, enseña lo que contesta el servidor
+  local f="$1" intento
+  for intento in 1 2 3; do
+    if "${CURL[@]}" -T "$f" "$BASE$(url "$f")" 2>/dev/null; then echo "  ↑ $f"; return 0; fi
+    sleep $((intento * 2))
+  done
+  echo "  ❌ $f"
+  "${CURL[@]}" -v -T "$f" "$BASE$(url "$f")" 2>&1 | grep -E '^< [45][0-9][0-9]' | sed 's/^< /     servidor: /' | tail -3 || true
+  return 1
+}
 for f in "${LISTA_SUBIR[@]+"${LISTA_SUBIR[@]}"}"; do
-  if "${CURL[@]}" -T "$f" "$BASE$(url "$f")"; then echo "  ↑ $f"; else echo "  ❌ $f"; ERRORES=$((ERRORES+1)); fi
+  subir "$f" || ERRORES=$((ERRORES+1))
+  sleep 0.5
 done
 for f in "${LISTA_BORRAR[@]+"${LISTA_BORRAR[@]}"}"; do
   if "${CURL[@]}" -Q "DELE ${CARPETA}$f" "ftp://$SERVIDOR/" -o /dev/null 2>/dev/null; then echo "  ✕ $f"; else echo "  (ya no estaba) $f"; fi
