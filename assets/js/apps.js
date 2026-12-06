@@ -79,6 +79,20 @@ window.PATU = {
       status: "soon", // "soon" = Muy pronto · "live" = Disponible · "private" = Uso privado
       appStoreUrl: "",
     },
+    {
+      id: "kelent",
+      name: "KeLent",
+      tagline: "Tus lentillas, bajo control.",
+      description:
+        "Organiza graduación, pedidos, inventario, tiempo de uso y estadísticas desde el iPhone y el Apple Watch.",
+      icon: "kelent/img/kelent-icon.png",
+      url: "kelent/",
+      accent: "#0caaa4",
+      accentSoft: "#dff6f3",
+      platforms: ["iPhone", "Apple Watch"],
+      status: "private",
+      appStoreUrl: "",
+    },
   ],
   // Huecos visibles en la portada para las próximas apps.
   upcoming: 0,
