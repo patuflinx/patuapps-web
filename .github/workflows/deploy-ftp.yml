@@ -13,9 +13,9 @@
 
 name: Publicar en patuapps.es
 
+# Desactivado al hacer push: el hosting rechaza las conexiones desde GitHub.
+# Ahora se publica desde el Mac con ./publicar.sh. Se puede lanzar a mano desde Actions.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:

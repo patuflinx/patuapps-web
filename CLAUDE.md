@@ -6,7 +6,7 @@ Esta guía es para poder ampliarla sin contexto previo.
 
 - Repositorio: https://github.com/patuflinx/patuapps-web (público, rama `main`). En este Mac, `gh` está en `~/.local/bin/gh` con sesión iniciada.
 - Carpeta local: `~/Library/Mobile Documents/com~apple~CloudDocs/Claude/PatuApps-web`.
-- Publicada en **https://patuapps.es**, en el hosting del dominio. Cada `git push` a `main` lanza la GitHub Action `.github/workflows/deploy-ftp.yml`, que sube por FTP solo los archivos cambiados. Los datos del FTP están en los secretos del repositorio (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`) y la carpeta, en la variable `FTP_SERVER_DIR`. Nunca los escribas en el código.
+- Publicada en **https://patuapps.es**, en el hosting del dominio (Webempresa). Se publica **desde el Mac** con `./publicar.sh` (Christian lo ejecuta en Terminal): sube por FTPS solo los archivos cambiados desde la última publicación (guardada en `.publicado`, fuera de git). `./publicar.sh --prueba` enseña qué subiría. El usuario y la contraseña del FTP están en el Llavero de macOS; nunca los escribas en el código. La GitHub Action `.github/workflows/deploy-ftp.yml` ya no salta con cada push porque el hosting rechaza las conexiones desde GitHub.
 - Copia antigua en GitHub Pages: https://patuflinx.github.io/patuapps-web/.
 - Idioma de la web: español.
 - Tecnología: HTML, CSS y JS estáticos. No hay dependencias, `npm` ni paso de compilación.
@@ -55,7 +55,7 @@ La cabecera y el pie se insertan en `<header data-site-header>` y `<footer data-
    La app aparece sola en la portada, en el pie de todas las páginas y en «Más apps» de las demás.
    Baja `upcoming` en 1 para mostrar un hueco de «Próxima app» menos (mínimo 0).
 4. **Pruébala** en local, en escritorio y en móvil (ver abajo).
-5. **Publica.** Haz commit y `git push` a `main`.
+5. **Publica.** Haz commit y `git push` a `main`, y pide a Christian que ejecute `./publicar.sh` en Terminal.
 
 Cuando una app salga en el App Store: pon `status: "live"` y su `appStoreUrl`. Los botones pasan a «Descárgala en el App Store».
 
