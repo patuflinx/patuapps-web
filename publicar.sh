@@ -83,34 +83,42 @@ CURL=(curl --silent --show-error --fail --ssl-reqd --netrc-file "$NETRC" --ftp-c
 
 url() { printf '%s' "$1" | sed 's/ /%20/g'; }
 
-# --- Probar la conexión ---------------------------------------------------
-if ! "${CURL[@]}" --list-only "$BASE" > /dev/null; then
-  echo "❌ No puedo entrar en el FTP. Revisa usuario y contraseña en el Llavero (busca $SERVIDOR)."
-  exit 1
+# --- Subir ---------------------------------------------------------------
+# Todo en una sola conexión: el hosting bloquea si se entra muchas veces seguidas.
+subir_lote() {  # archivos como argumentos; deja en FALLOS los que no han entrado
+  local args=() f linea codigo ruta
+  for f in "$@"; do args+=(-T "$f" "$BASE$(url "$f")"); done
+  FALLOS=()
+  while IFS= read -r linea; do
+    codigo="${linea%% *}"; ruta="${linea#* }"; ruta="${ruta#"$BASE"}"; ruta="${ruta//%20/ }"
+    if [ "$codigo" = "226" ] || [ "$codigo" = "250" ]; then echo "  ↑ $ruta"; else FALLOS+=("$ruta"); fi
+  done < <("${CURL[@]}" -w '%{response_code} %{url_effective}\n' "${args[@]}" 2> "$LOG" || true)
+}
+LOG="$(mktemp)"; trap 'rm -f "$NETRC" "$LOG"' EXIT
+FALLOS=()
+if [ ${#LISTA_SUBIR[@]} -gt 0 ]; then
+  subir_lote "${LISTA_SUBIR[@]}"
+  if [ ${#FALLOS[@]} -gt 0 ]; then
+    echo "  …reintentando ${#FALLOS[@]} archivo(s) en 5 s"; sleep 5
+    subir_lote "${FALLOS[@]}"
+  fi
+fi
+ERRORES=${#FALLOS[@]}
+if [ "$ERRORES" -gt 0 ]; then
+  printf '  ❌ %s\n' "${FALLOS[@]}"
+  echo "     Lo que dice curl:"; sed 's/^/     /' "$LOG" | sort -u | tail -5
+fi
+if grep -q -E '\(67\)|\(7\)|\(28\)' "$LOG" && [ "$ERRORES" -gt 0 ]; then
+  echo "     (67 = usuario o contraseña; 7 o 28 = el servidor no deja conectar: espera unos minutos)"
 fi
 
-# --- Subir y borrar -------------------------------------------------------
-ERRORES=0
-subir() {  # $1 archivo; reintenta con pausa y, si falla, enseña lo que contesta el servidor
-  local f="$1" intento
-  for intento in 1 2 3; do
-    if "${CURL[@]}" -T "$f" "$BASE$(url "$f")" 2>/dev/null; then echo "  ↑ $f"; return 0; fi
-    sleep $((intento * 2))
-  done
-  echo "  ❌ $f"
-  "${CURL[@]}" -v -T "$f" "$BASE$(url "$f")" 2>&1 | grep -E '^< [45][0-9][0-9]' | sed 's/^< /     servidor: /' | tail -3 || true
-  return 1
-}
-for f in "${LISTA_SUBIR[@]+"${LISTA_SUBIR[@]}"}"; do
-  subir "$f" || ERRORES=$((ERRORES+1))
-  sleep 0.5
-done
+# --- Borrar ---------------------------------------------------------------
 for f in "${LISTA_BORRAR[@]+"${LISTA_BORRAR[@]}"}"; do
   if "${CURL[@]}" -Q "DELE ${CARPETA}$f" "ftp://$SERVIDOR/" -o /dev/null 2>/dev/null; then echo "  ✕ $f"; else echo "  (ya no estaba) $f"; fi
 done
 
 if [ "$ERRORES" -gt 0 ]; then
-  echo "⚠️  $ERRORES archivo(s) no se han subido. Vuelve a ejecutar ./publicar.sh para reintentarlo."
+  echo "⚠️  $ERRORES archivo(s) no se han subido. Vuelve a ejecutar ./publicar.sh dentro de unos minutos."
   exit 1
 fi
 
