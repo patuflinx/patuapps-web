@@ -98,8 +98,17 @@ LOG="$(mktemp)"; trap 'rm -f "$NETRC" "$LOG"' EXIT
 FALLOS=()
 if [ ${#LISTA_SUBIR[@]} -gt 0 ]; then
   subir_lote "${LISTA_SUBIR[@]}"
-  # El hosting corta a veces subidas sueltas (451) y deja el archivo vacío: se reintenta con más pausa.
-  for ESPERA in 10 20 30; do
+  # Si no ha entrado ni uno, el servidor no nos deja (IP bloqueada, contraseña, demasiadas conexiones).
+  # Insistir solo alarga el bloqueo: se para aquí, sin reintentar ni borrar nada.
+  if [ ${#FALLOS[@]} -eq ${#LISTA_SUBIR[@]} ]; then
+    echo "  ❌ No se ha subido ningún archivo. Lo que dice el servidor:"
+    sed 's/^/     /' "$LOG" | sort -u | tail -5
+    echo "  El hosting puede haber bloqueado tu IP por demasiados intentos."
+    echo "  Espera 15–30 minutos (o desbloquéala en el panel de Webempresa) y vuelve a ejecutar ./publicar.sh."
+    exit 1
+  fi
+  # El hosting corta a veces subidas sueltas (451) y deja el archivo vacío: se reintenta, con calma.
+  for ESPERA in 30 60; do
     [ ${#FALLOS[@]} -eq 0 ] && break
     echo "  …reintentando ${#FALLOS[@]} archivo(s) en $ESPERA s"; sleep "$ESPERA"
     subir_lote "${FALLOS[@]}"
