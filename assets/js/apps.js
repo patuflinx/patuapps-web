@@ -33,7 +33,7 @@ window.PATU = {
       url: "miabono/",
       accent: "#2B53C9",
       accentSoft: "#E5ECFF",
-      platforms: ["iPhone"],
+      platforms: ["iPhone", "Apple Watch"],
       status: "private", // "private" = Uso privado: escaparate, sin descarga
       appStoreUrl: "",
     },
@@ -47,7 +47,7 @@ window.PATU = {
       url: "kemenjo/",
       accent: "#34B05F",
       accentSoft: "#E3F6EA",
-      platforms: ["iPhone"],
+      platforms: ["iPhone", "Apple Watch"],
       status: "soon", // "soon" = Muy pronto · "live" = Disponible · "private" = Uso privado
       appStoreUrl: "",
     },
