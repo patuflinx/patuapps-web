@@ -6,3 +6,12 @@
 <FilesMatch "^\.(ftp-deploy-sync-state\.json|ftpquota)$">
     Require all denied
 </FilesMatch>
+
+# Los .js y .css se revalidan siempre (el hosting les pone un año de caché por defecto),
+# para que nadie vea una versión vieja después de publicar. Las imágenes mantienen su caché.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|css)$">
+        Header set Cache-Control "no-cache"
+        Header unset Expires
+    </FilesMatch>
+</IfModule>
