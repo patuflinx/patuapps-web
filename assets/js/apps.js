@@ -90,7 +90,7 @@ window.PATU = {
       accent: "#0caaa4",
       accentSoft: "#dff6f3",
       platforms: ["iPhone", "Apple Watch"],
-      status: "private",
+      status: "soon", // "soon" = Muy pronto · "live" = Disponible · "private" = Uso privado
       appStoreUrl: "",
     },
   ],
