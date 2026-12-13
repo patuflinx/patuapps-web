@@ -98,10 +98,12 @@ LOG="$(mktemp)"; trap 'rm -f "$NETRC" "$LOG"' EXIT
 FALLOS=()
 if [ ${#LISTA_SUBIR[@]} -gt 0 ]; then
   subir_lote "${LISTA_SUBIR[@]}"
-  if [ ${#FALLOS[@]} -gt 0 ]; then
-    echo "  …reintentando ${#FALLOS[@]} archivo(s) en 5 s"; sleep 5
+  # El hosting corta a veces subidas sueltas (451) y deja el archivo vacío: se reintenta con más pausa.
+  for ESPERA in 10 20 30; do
+    [ ${#FALLOS[@]} -eq 0 ] && break
+    echo "  …reintentando ${#FALLOS[@]} archivo(s) en $ESPERA s"; sleep "$ESPERA"
     subir_lote "${FALLOS[@]}"
-  fi
+  done
 fi
 ERRORES=${#FALLOS[@]}
 if [ "$ERRORES" -gt 0 ]; then
@@ -118,7 +120,8 @@ for f in "${LISTA_BORRAR[@]+"${LISTA_BORRAR[@]}"}"; do
 done
 
 if [ "$ERRORES" -gt 0 ]; then
-  echo "⚠️  $ERRORES archivo(s) no se han subido. Vuelve a ejecutar ./publicar.sh dentro de unos minutos."
+  echo "⚠️  $ERRORES archivo(s) no se han subido y pueden haberse quedado vacíos en el servidor."
+  echo "    Vuelve a ejecutar ./publicar.sh dentro de unos minutos."
   exit 1
 fi
 
