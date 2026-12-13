@@ -6,7 +6,7 @@
 window.PATU = {
   company: "PatuApps",
   // Cambia este correo por el de soporte real antes de publicar la web.
-  contactEmail: "hola@patuapps.com",
+  contactEmail: "hola@patuapps.es",
   year: new Date().getFullYear(),
   apps: [
     {

@@ -83,7 +83,7 @@ Abre http://localhost:8765 y revisa el resultado a 1280 px y a 390 px de ancho.
 
 ## Pendiente
 
-- `contactEmail` sigue siendo provisional (`hola@patuapps.com`) hasta tener un correo real.
+- `contactEmail` es `hola@patuapps.es` (en `assets/js/apps.js`); todos los mailto lo leen de ahí.
 - Cuando patuapps.es funcione con HTTPS, cambia en App Store Connect las URL antiguas de GitHub Pages por las nuevas y decide si desactivar GitHub Pages.
 - URL para App Store Connect:
   - Privacidad de KeBuy: https://patuapps.es/kebuy/privacidad.html
