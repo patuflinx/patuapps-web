@@ -7,7 +7,7 @@ Esta guía es para poder ampliarla sin contexto previo.
 - Repositorio: https://github.com/patuflinx/patuapps-web (público, rama `main`). En este Mac, `gh` está en `~/.local/bin/gh` con sesión iniciada.
 - Carpeta local: `~/Library/Mobile Documents/com~apple~CloudDocs/Claude/PatuApps-web`.
 - Publicada en **https://patuapps.es**, en el hosting del dominio (Webempresa). Se publica **desde el Mac** con `./publicar.sh` (Christian lo ejecuta en Terminal): sube por FTPS solo los archivos cambiados desde la última publicación (guardada en `.publicado`, fuera de git). `./publicar.sh --prueba` enseña qué subiría. El usuario y la contraseña del FTP están en el Llavero de macOS; nunca los escribas en el código. La GitHub Action `.github/workflows/deploy-ftp.yml` ya no salta con cada push porque el hosting rechaza las conexiones desde GitHub.
-- Copia antigua en GitHub Pages: https://patuflinx.github.io/patuapps-web/.
+- Diciembre 2026: se pasa a **GitHub Pages** con dominio propio (archivo `CNAME` = `patuapps.es`, `.nojekyll`). Cuando el DNS apunte a GitHub, publicar = `git push` a `main` (Pages despliega solo) y `publicar.sh`/FTP dejan de hacer falta. `.htaccess` no tiene efecto en Pages. La URL antigua https://patuflinx.github.io/patuapps-web/ redirige al dominio.
 - Idioma de la web: español.
 - Tecnología: HTML, CSS y JS estáticos. No hay dependencias, `npm` ni paso de compilación.
 - Proyecto de KeBuy (la app): `../KeBuy`. Proyecto de KeMenjo: `../KeMenjo`. Proyecto de Mi Eléctrico: `../Mi Electrico`. Proyecto de Podcast Express: `../Podcast Express`.
