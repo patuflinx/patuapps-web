@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es" data-root="../" data-app="targetprice">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidad · Target Price</title>
+  <meta name="description" content="Política de privacidad de Target Price, de PatuApps.">
+  <meta name="theme-color" content="#0d1a45">
+  <link rel="icon" href="img/targetprice-icon.png">
+  <link rel="apple-touch-icon" href="img/targetprice-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="targetprice.css">
+</head>
+<body>
+  <header data-site-header data-links='<a href="./">Target Price</a><a class="nav-hide" href="soporte.html">Soporte</a>'></header>
+  <main class="doc">
+    <span class="eyebrow">Política de privacidad</span>
+    <h1>Tu lista es solo tuya.</h1>
+    <p class="updated">Última actualización: 19 de diciembre de 2026</p>
+
+    <div class="card">
+      <p><strong>En resumen:</strong> Target Price no tiene cuentas ni anuncios y PatuApps no recibe ni ve tus datos. Tu lista de empresas y tus precios objetivo se guardan en tu iPhone o Mac y en un servidor propio que tú configuras en tu cuenta de Cloudflare. No hay rastreo.</p>
+    </div>
+
+    <h2>Quién es el responsable</h2>
+    <p>Target Price es una app de PatuApps. Para cualquier duda sobre privacidad, escríbenos a <a data-mail href="#"></a>.</p>
+
+    <h2>Qué datos maneja la app</h2>
+    <ul>
+      <li>Tu lista de empresas: nombre, símbolo bursátil, precio objetivo, beneficio por acción, notas y etiquetas, y si la tienes en cartera, descartada o silenciada.</li>
+      <li>Los precios, gráficos, fechas de resultados y dividendos de esas empresas, y las cotizaciones de índices, divisas y materias primas que se usan en el resumen de cierre.</li>
+      <li>Los resúmenes que te envía la app (cierre del día, diario y semanal), que se guardan en tu servidor para que puedas volver a leerlos.</li>
+      <li>Tus ajustes: horas de los resúmenes, avisos activados y moneda en que ves los precios.</li>
+    </ul>
+
+    <h2>Dónde se guardan</h2>
+    <p>En el dispositivo se guardan los ajustes y una copia de lo último que ha descargado la app. La lista y el histórico viven en un servidor propio, que cada persona crea en su cuenta de Cloudflare (un Worker con su base de datos). PatuApps no tiene acceso a ese servidor ni a esos datos.</p>
+    <p>La app se identifica ante tu servidor con una clave que escribes tú en Ajustes y que se guarda en el dispositivo. En el iPhone, el widget la comparte con la app mediante un grupo de apps de Apple para poder leer tu lista; no sale del dispositivo.</p>
+
+    <h2>Servicios externos</h2>
+    <ul>
+      <li><strong>Yahoo Finance:</strong> tu servidor le consulta los precios, gráficos, fechas de resultados, dividendos y tipos de cambio de tus empresas. Se envían los símbolos bursátiles, no datos personales. Yahoo los trata según sus propias condiciones.</li>
+      <li><strong>Apple (notificaciones):</strong> para avisarte, tu servidor envía la notificación a través del servicio de notificaciones push de Apple, con el identificador del dispositivo que Apple asigna a la app.</li>
+      <li><strong>Cloudflare:</strong> aloja tu servidor y su base de datos, según sus condiciones.</li>
+      <li><strong>Apple Intelligence:</strong> si tu iPhone lo admite, la «lectura del día» de cada resumen la escribe el propio iPhone con su modelo en el dispositivo. Esos datos no salen del móvil ni pasan por PatuApps.</li>
+    </ul>
+    <p>En ningún caso se envían datos a PatuApps. Como en cualquier conexión a internet, cada servicio puede ver tu dirección IP.</p>
+
+    <h2>Lo que no hacemos</h2>
+    <ul>
+      <li>No usamos analíticas, publicidad ni herramientas de rastreo de terceros.</li>
+      <li>No creamos perfiles ni vendemos o cedemos datos.</li>
+      <li>No pedimos tu correo ni tu teléfono, y la app no se conecta a ningún bróker ni a tus cuentas bancarias.</li>
+    </ul>
+
+    <h2>Cómo borrar tus datos</h2>
+    <p>Puedes quitar empresas desde la propia app. Al eliminar la app se borran los datos del dispositivo. Los datos del servidor los controlas tú: puedes vaciar o borrar la base de datos y el Worker desde tu cuenta de Cloudflare.</p>
+
+    <h2>Aviso</h2>
+    <p>Target Price es informativa y no ofrece consejo financiero. Los datos de mercado pueden tener retrasos o errores.</p>
+
+    <h2>Cambios en esta política</h2>
+    <p>Si cambiamos algo importante, lo indicaremos en esta página con la fecha de actualización.</p>
+  </main>
+  <footer data-site-footer></footer>
+  <script src="../assets/js/apps.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>document.querySelectorAll("[data-mail]").forEach(a => { a.href = "mailto:" + PATU.contactEmail; a.textContent = PATU.contactEmail; });</script>
+</body>
+</html>

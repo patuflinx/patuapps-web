@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es" data-root="../" data-app="targetprice">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Target Price · Compra a tu precio, no al de los demás</title>
+  <meta name="description" content="Target Price es el tablero de precios objetivo de compra: ves de un vistazo cuánto le falta a cada empresa que sigues para llegar a tu precio y recibes un aviso cuando lo alcanza. Para iPhone y Mac.">
+  <meta property="og:title" content="Target Price · Compra a tu precio">
+  <meta property="og:description" content="Tus empresas, tu precio objetivo y un aviso cuando llegue. Para iPhone y Mac.">
+  <meta property="og:image" content="img/targetprice-icon.png">
+  <meta name="theme-color" content="#0d1a45">
+  <link rel="icon" href="img/targetprice-icon.png">
+  <link rel="apple-touch-icon" href="img/targetprice-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="targetprice.css">
+</head>
+<body>
+  <header data-site-header data-links='<a class="nav-hide" href="#funciones">Funciones</a><a class="nav-hide" href="#privacidad">Privacidad</a>'></header>
+
+  <main>
+    <section class="tp-hero">
+      <div class="blob b1" aria-hidden="true"></div>
+      <div class="blob b2" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="tp-hero-copy">
+          <div class="app-id reveal">
+            <img src="img/targetprice-icon.png" alt="" width="64" height="64">
+            <div><strong>Target Price</strong><span>Para iPhone y Mac</span></div>
+          </div>
+          <h1 class="reveal d1">Compra<br><span class="hl">a tu precio.</span></h1>
+          <p class="lead reveal d2">Apunta el precio al que te gustaría comprar cada empresa que sigues. Target Price te enseña cuánto le falta a cada una y te avisa en el móvil cuando llega.</p>
+          <div class="ctas reveal d3">
+            <span class="store-badge private" aria-label="App de uso privado">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 5a3 3 0 1 1 6 0v3H9V7Z"/></svg>
+              <span><small>De momento</small><strong>Uso privado</strong></span>
+            </span>
+            <a class="btn ghost" href="#funciones">Ver cómo funciona</a>
+          </div>
+          <ul class="mini-proof reveal d3">
+            <li><b>1</b> lista, todas tus empresas</li>
+            <li><b>0</b> anuncios</li>
+            <li><b>0</b> cuentas en PatuApps</li>
+          </ul>
+        </div>
+        <div class="tp-hero-art" aria-hidden="true">
+          <div class="phone p-front reveal d1" style="--w: clamp(230px, 28vw, 320px)"><img src="img/screens/lista.jpg" alt=""></div>
+          <div class="phone p-back reveal d2" style="--w: clamp(210px, 25vw, 290px)"><img src="img/screens/ficha.jpg" alt=""></div>
+          <span class="flt" style="--x:88%;--y:6%;--s:70px;--r:10deg;animation-delay:-2s">🎯</span>
+          <span class="flt" style="--x:90%;--y:84%;--s:66px;--r:-6deg;animation-delay:-4s">🔔</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ribbon" aria-label="Algunas cosas que hace Target Price">
+      <div class="track" data-ribbon="0"></div>
+      <div class="track rev" data-ribbon="1"></div>
+    </section>
+
+    <section class="section" id="funciones">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal">Funciones</span>
+          <h2 class="reveal d1">Tú pones el precio. <span class="muted">La app vigila.</span></h2>
+        </div>
+
+        <div class="bento">
+          <article class="tile k-wide k-mint reveal">
+            <div class="copy">
+              <span class="tag">🎯 Tablero</span>
+              <h3>Todas tus empresas, ordenadas por lo cerca que están</h3>
+              <p>Cada fila muestra el precio, la variación del día, un minigráfico y la distancia a tu objetivo, con color: verde si ya está por debajo, naranja si está cerca. Busca, filtra, ordena y marca cuáles tienes en cartera. Las que no te interesen, las descartas y dejan de molestar.</p>
+            </div>
+            <div class="tp-pills" aria-hidden="true"><span class="g">−18,05 %</span><span class="g">−2,31 %</span><span class="o">+0,01 %</span><span class="n">+3,30 %</span></div>
+          </article>
+
+          <article class="tile k-third reveal d1">
+            <div class="copy">
+              <span class="tag">🔔 Avisos</span>
+              <h3>Te avisa al llegar</h3>
+              <p>Notificación en el iPhone cuando una empresa se acerca o alcanza tu precio. Puedes silenciar las que quieras, elegir una hora para el resumen diario y recibir uno semanal los domingos.</p>
+            </div>
+          </article>
+
+          <article class="tile k-third reveal">
+            <div class="copy">
+              <span class="tag">📈 Gráfico</span>
+              <h3>El precio, con tu objetivo encima</h3>
+              <p>La ficha dibuja la cotización con una línea naranja en tu precio objetivo, para ver de un vistazo cuánto falta, y cambia de 1 día a 2 años.</p>
+            </div>
+            <div class="shot crop"><img src="img/screens/ficha.jpg" alt="Ficha de una empresa con el gráfico y la línea del precio objetivo" loading="lazy"></div>
+          </article>
+
+          <article class="tile k-wide k-sky reveal d1">
+            <div class="copy">
+              <span class="tag">🧾 Tus datos</span>
+              <h3>Importa la hoja de cálculo que ya tienes</h3>
+              <p>Si llevas tus empresas en una hoja de cálculo, exportas un CSV y la app lo importa: nombre, símbolo, precio objetivo y beneficio por acción. Los cambios que hagas se mantienen al volver a importar. Y si tienes un precio objetivo anticuado, la app te marca los que llevan más de tres meses sin revisar.</p>
+            </div>
+            <div class="tp-chips" aria-hidden="true">
+              <span><i>🏷️</i>Etiquetas</span><span><i>📝</i>Notas</span><span><i>💼</i>En cartera</span><span><i>🕒</i>Sin revisar</span>
+            </div>
+            <div class="shot crop"><img src="img/screens/seleccion.jpg" alt="Selección de varias empresas de la lista para cambiar sus avisos a la vez" loading="lazy"></div>
+          </article>
+
+          <article class="tile k-half reveal">
+            <div class="copy">
+              <span class="tag">📅 Calendario y dividendos</span>
+              <h3>Resultados y rentabilidad a tu precio</h3>
+              <p>Muestra cuándo presenta resultados cada empresa, te avisa un par de días antes y calcula la rentabilidad por dividendo que tendrías si compraras justo a tu objetivo.</p>
+            </div>
+          </article>
+
+          <article class="tile k-half k-mint reveal d1">
+            <div class="copy">
+              <span class="tag">💶 Euros y widget</span>
+              <h3>En tu moneda, en tu pantalla de inicio</h3>
+              <p>Si quieres, ves el precio también en euros. Y con el widget del iPhone tienes a mano las empresas más cercanas a su objetivo sin abrir la app.</p>
+            </div>
+          </article>
+
+          <article class="tile k-wide k-sky reveal">
+            <div class="copy">
+              <span class="tag">📰 Cierre del día</span>
+              <h3>Cómo ha ido el día, al cerrar Wall Street</h3>
+              <p>De lunes a viernes, a la hora que elijas, te llega un resumen con el S&amp;P 500, el Nasdaq, el Dow, el IBEX y el Euro Stoxx, el euro-dólar, la volatilidad, el bono a 10 años, el petróleo y el oro, y cómo se ha portado tu lista: cuántas suben y bajan, las mejores y las peores y los objetivos alcanzados. Al pulsar la notificación se abre en una pantalla con tablas y colores, y los resúmenes anteriores se pueden volver a leer cuando quieras. En los iPhone compatibles con Apple Intelligence, añade una lectura del día escrita en el propio móvil.</p>
+            </div>
+            <div class="tp-pills" aria-hidden="true"><span class="g">S&amp;P 500 +0,42 %</span><span class="o">VIX 17,2</span><span class="n">EUR/USD 1,0912</span></div>
+          </article>
+
+          <article class="tile k-third k-mint reveal d1">
+            <div class="copy">
+              <span class="tag">🗓️ Datos al día</span>
+              <h3>Sabes cuándo se actualizó cada dato</h3>
+              <p>En cada empresa ves cuándo se leyó la cotización, cuándo importaste la hoja, cuándo se descargó el histórico de BPA y cuándo revisaste tu objetivo.</p>
+            </div>
+          </article>
+
+          <article class="tile k-half reveal">
+            <div class="copy">
+              <span class="tag">🛡️ Idea de put</span>
+              <h3>Cobrar por esperar</h3>
+              <p>Para cada empresa propone un precio de ejercicio cerca de tu objetivo y calcula el capital que supondría, y puedes consultar la prima en Yahoo. Es solo una idea para estudiar, no una recomendación.</p>
+            </div>
+          </article>
+
+          <article class="tile k-half reveal d1">
+            <div class="copy">
+              <span class="tag">🖥️ iPhone y Mac</span>
+              <h3>La misma lista en los dos</h3>
+              <p>Los precios los consulta un pequeño servidor tuyo, así que lo que ves en el Mac es lo mismo que en el iPhone. Y hasta tres personas pueden tener cada una su lista.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head center">
+          <span class="eyebrow reveal">Cómo funciona</span>
+          <h2 class="reveal d1">Tres pasos y a esperar.</h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><span class="n">1</span><span class="emo">🧾</span><h3>Importa</h3><p>Trae tus empresas y sus precios objetivo desde tu hoja de cálculo, o añádelas a mano.</p></li>
+          <li class="reveal d1"><span class="n">2</span><span class="emo">🎯</span><h3>Mira lo que falta</h3><p>El tablero te ordena las empresas por lo cerca que están de tu precio.</p></li>
+          <li class="reveal d2"><span class="n">3</span><span class="emo">🔔</span><h3>Recibe el aviso</h3><p>Cuando llegue, te lo cuenta el iPhone. Tú decides si compras.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="privacidad" style="padding-top:0">
+      <div class="wrap">
+        <div class="priv reveal">
+          <div>
+            <span class="eyebrow on-dark">Privacidad</span>
+            <h2>Tu lista es solo tuya.</h2>
+            <p>Target Price no tiene cuentas ni anuncios, y PatuApps no recibe tus datos. Tus empresas y precios viven en tu iPhone y en tu propio servidor.</p>
+            <a class="btn" href="privacidad.html">Lee la política de privacidad</a>
+          </div>
+          <ul class="priv-list">
+            <li><b>☁️ Tu propio servidor</b><span>Los precios y los avisos pasan por un servidor que tú mismo configuras, no por uno de PatuApps.</span></li>
+            <li><b>🔑 Con tu clave</b><span>Solo la app con tu clave puede leer o cambiar tu lista.</span></li>
+            <li><b>📵 Sin rastreo</b><span>Ni analíticas, ni publicidad, ni datos vendidos a nadie.</span></li>
+            <li><b>📊 Datos de mercado</b><span>Los precios los consulta tu servidor a Yahoo Finance.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap faq-wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal">Preguntas</span>
+          <h2 class="reveal d1">Lo que nos preguntáis.</h2>
+        </div>
+        <div class="faq">
+          <details class="reveal"><summary>¿Puedo descargarla?</summary><p>De momento es de uso privado y no está en el App Store. Si te interesa, escríbenos.</p></details>
+          <details class="reveal"><summary>¿Compra o vende por mí?</summary><p>No. Target Price solo te enseña precios y te avisa. No se conecta a ningún bróker y no ejecuta operaciones.</p></details>
+          <details class="reveal"><summary>¿Me dice qué comprar?</summary><p>No. El precio objetivo lo pones tú y la app no da consejos de inversión. Todo lo que muestra es informativo.</p></details>
+          <details class="reveal"><summary>¿Los precios van en tiempo real?</summary><p>Se actualizan con regularidad desde Yahoo Finance, pero pueden llegar con retraso o tener algún error. Compruébalos en tu bróker antes de operar.</p></details>
+          <details class="reveal"><summary>¿Qué mercados admite?</summary><p>Los que ofrece Yahoo Finance, incluidos los de Londres, donde la app convierte los peniques a libras para que cuadren los ratios.</p></details>
+          <details class="reveal"><summary>¿Funciona en Mac?</summary><p>Sí, la misma app funciona en iPhone y en Mac. El widget es solo del iPhone.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto" style="padding-top:0">
+      <div class="wrap">
+        <div class="cta reveal">
+          <img class="cta-icon" src="img/targetprice-icon.png" alt="" width="120" height="120">
+          <h2>Compra cuando toca, no cuando te lo piden.</h2>
+          <p>De momento, de uso privado. ¿Te gustaría algo así?</p>
+          <a class="btn light" data-mail-btn href="#">Escríbenos</a>
+          <span class="cta-flt f1" aria-hidden="true">🎯</span>
+          <span class="cta-flt f2" aria-hidden="true">📈</span>
+          <span class="cta-flt f3" aria-hidden="true">🔔</span>
+          <span class="cta-flt f4" aria-hidden="true">💶</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal">De PatuApps</span>
+          <h2 class="reveal d1">Más apps en camino.</h2>
+        </div>
+        <div class="app-grid" data-app-grid></div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+
+  <script src="../assets/js/apps.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="targetprice.js"></script>
+</body>
+</html>

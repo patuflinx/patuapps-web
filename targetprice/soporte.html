@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es" data-root="../" data-app="targetprice">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soporte · Target Price</title>
+  <meta name="description" content="Ayuda y soporte de Target Price, de PatuApps.">
+  <meta name="theme-color" content="#0d1a45">
+  <link rel="icon" href="img/targetprice-icon.png">
+  <link rel="apple-touch-icon" href="img/targetprice-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="targetprice.css">
+</head>
+<body>
+  <header data-site-header data-links='<a href="./">Target Price</a><a class="nav-hide" href="privacidad.html">Privacidad</a>'></header>
+  <main class="doc">
+    <span class="eyebrow">Soporte</span>
+    <h1>¿Te echamos una mano?</h1>
+    <p class="updated">Target Price · para iPhone con iOS 17 o posterior y Mac con macOS 14 o posterior</p>
+
+    <div class="card">
+      <p><strong>Lo primero:</strong> escríbenos a <a data-mail href="#"></a> y cuéntanos qué te ha pasado. Si puedes, adjunta una captura.</p>
+    </div>
+
+    <h2>Preguntas frecuentes</h2>
+
+    <h3>¿Cómo cargo mis empresas?</h3>
+    <p>Exporta tu hoja de cálculo como CSV y usa la opción «Importar desde tu hoja» de Ajustes. Tras importar, la app crea cada empresa con su símbolo, precio objetivo y beneficio por acción. Puedes volver a importar cuando actualices la hoja.</p>
+
+    <h3>No sé de cuándo son los datos</h3>
+    <p>En la ficha de cada empresa, pestaña Valoración, la sección «Actualización de los datos» indica cuándo se leyó la cotización, cuándo importaste la hoja y cuándo se descargó el histórico de BPA.</p>
+
+    <h3>No se actualizan los precios</h3>
+    <p>Desliza hacia abajo en la lista o pulsa el botón de actualizar. Comprueba también en Ajustes que la dirección de tu servidor y la clave son correctas. Si una empresa sigue sin precio, revisa que su símbolo sea el que usa Yahoo Finance.</p>
+
+    <h3>No me llegan los avisos</h3>
+    <p>Revisa Ajustes de iOS → Notificaciones → Target Price. Dentro de la app, comprueba que los avisos están activados y que la empresa no está silenciada (campana tachada). Las notificaciones solo funcionan con una versión instalada desde TestFlight o el App Store.</p>
+
+    <h3>Una empresa de Londres tiene un precio rarísimo</h3>
+    <p>Yahoo da los precios de Londres en peniques y la app los pasa a libras. Si ves un precio objetivo cien veces mayor o menor que el precio, corrige el objetivo para que esté en libras.</p>
+
+    <h3>¿Cómo activo el resumen de cierre del día?</h3>
+    <p>En Ajustes, en «Silencio y resumen», elige la hora en «Cierre del día (lun–vie)». Para ver cómo queda, pulsa «Enviar ahora el resumen de cierre» en la sección Servidor. Los resúmenes anteriores están en el menú de filtros, en «Resúmenes del día».</p>
+
+    <h3>No sale la «Lectura del día» en el resumen</h3>
+    <p>Esa lectura la escribe la IA del iPhone y solo aparece en un iPhone compatible con Apple Intelligence, con iOS 26 o posterior y Apple Intelligence activado en Ajustes. Si no, el resumen se ve igual, sin esa tarjeta.</p>
+
+    <h3>¿Cómo veo los precios en euros?</h3>
+    <p>En Ajustes activa «Mostrar equivalente en euros». Verás el precio aproximado en euros junto al precio en la moneda de la empresa.</p>
+
+    <h3>¿Puedo descargarla?</h3>
+    <p>De momento es de uso privado y no está en el App Store.</p>
+
+    <h3>¿Me aconseja qué comprar?</h3>
+    <p>No. Target Price solo muestra datos y avisa cuando se cumple lo que tú has fijado. No es consejo de inversión.</p>
+  </main>
+  <footer data-site-footer></footer>
+  <script src="../assets/js/apps.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>document.querySelectorAll("[data-mail]").forEach(a => { a.href = "mailto:" + PATU.contactEmail; a.textContent = PATU.contactEmail; });</script>
+</body>
+</html>
