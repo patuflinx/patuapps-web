@@ -10,7 +10,7 @@ Esta guía es para poder ampliarla sin contexto previo.
 - Diciembre 2026: se pasa a **GitHub Pages** con dominio propio (archivo `CNAME` = `patuapps.es`, `.nojekyll`). Cuando el DNS apunte a GitHub, publicar = `git push` a `main` (Pages despliega solo) y `publicar.sh`/FTP dejan de hacer falta. `.htaccess` no tiene efecto en Pages. La URL antigua https://patuflinx.github.io/patuapps-web/ redirige al dominio.
 - Idioma de la web: español.
 - Tecnología: HTML, CSS y JS estáticos. No hay dependencias, `npm` ni paso de compilación.
-- Proyecto de KeBuy (la app): `../KeBuy`. Proyecto de KeMenjo: `../KeMenjo`. Proyecto de Mi Eléctrico: `../Mi Electrico`. Proyecto de Podcast Express: `../Podcast Express`.
+- Proyecto de KeBuy (la app): `../KeBuy`. Proyecto de KeMenjo: `../KeMenjo`. Proyecto de Mi Eléctrico: `../Mi Electrico`. Proyecto de Podcast Express: `../Podcast Express`. Proyecto de Abono Compartido: `../Abono Compartido`.
 
 ## Estructura
 

@@ -80,6 +80,20 @@ window.PATU = {
       appStoreUrl: "",
     },
     {
+      id: "targetprice",
+      name: "Target Price",
+      tagline: "Compra a tu precio.",
+      description:
+        "Tus empresas, tu precio objetivo de compra y un aviso en el móvil cuando lo alcanzan. Para iPhone y Mac.",
+      icon: "targetprice/img/targetprice-icon.png",
+      url: "targetprice/",
+      accent: "#12935a",
+      accentSoft: "#DFF5E9",
+      platforms: ["iPhone", "Mac"],
+      status: "private", // "private" = Uso privado: escaparate, sin descarga
+      appStoreUrl: "",
+    },
+    {
       id: "kelent",
       name: "KeLent",
       tagline: "Tus lentillas, bajo control.",
@@ -89,6 +103,20 @@ window.PATU = {
       url: "kelent/",
       accent: "#0caaa4",
       accentSoft: "#dff6f3",
+      platforms: ["iPhone", "Apple Watch"],
+      status: "soon", // "soon" = Muy pronto · "live" = Disponible · "private" = Uso privado
+      appStoreUrl: "",
+    },
+    {
+      id: "abonocompartido",
+      name: "Abono Compartido",
+      tagline: "Tu abono, con tu gente.",
+      description:
+        "Tu abono de temporada de cualquier equipo de Primera o Segunda: quién va a cada partido, cesiones, calendario, tiempo, avisos de gol y estadísticas. Solo o en grupo.",
+      icon: "abonocompartido/img/abonocompartido-icon.png",
+      url: "abonocompartido/",
+      accent: "#1d9e57",
+      accentSoft: "#e2f5ea",
       platforms: ["iPhone", "Apple Watch"],
       status: "soon", // "soon" = Muy pronto · "live" = Disponible · "private" = Uso privado
       appStoreUrl: "",
