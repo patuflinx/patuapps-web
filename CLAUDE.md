@@ -6,8 +6,8 @@ Esta guía es para poder ampliarla sin contexto previo.
 
 - Repositorio: https://github.com/patuflinx/patuapps-web (público, rama `main`). En este Mac, `gh` está en `~/.local/bin/gh` con sesión iniciada.
 - Carpeta local: `~/Library/Mobile Documents/com~apple~CloudDocs/Claude/PatuApps-web`.
-- Publicada en **https://patuapps.es**, en el hosting del dominio (Webempresa). Se publica **desde el Mac** con `./publicar.sh` (Christian lo ejecuta en Terminal): sube por FTPS solo los archivos cambiados desde la última publicación (guardada en `.publicado`, fuera de git). `./publicar.sh --prueba` enseña qué subiría. El usuario y la contraseña del FTP están en el Llavero de macOS; nunca los escribas en el código. La GitHub Action `.github/workflows/deploy-ftp.yml` ya no salta con cada push porque el hosting rechaza las conexiones desde GitHub.
-- Diciembre 2026: se pasa a **GitHub Pages** con dominio propio (archivo `CNAME` = `patuapps.es`, `.nojekyll`). Cuando el DNS apunte a GitHub, publicar = `git push` a `main` (Pages despliega solo) y `publicar.sh`/FTP dejan de hacer falta. `.htaccess` no tiene efecto en Pages. La URL antigua https://patuflinx.github.io/patuapps-web/ redirige al dominio.
+- Publicada en **https://patuapps.es** con **GitHub Pages** (archivo `CNAME` = `patuapps.es`, `.nojekyll`; el DNS del dominio apunta a GitHub). **Publicar = `git push` a `main`**: Pages despliega solo en uno o dos minutos. No hay FTP, ni hosting aparte, ni script de publicación, ni contraseñas que guardar.
+- Pages sirve los archivos tal cual, sin compilar. `.htaccess` (Apache) no tiene efecto ahí, y los `.js`/`.css` los cachea GitHub unos minutos: si tras publicar no ves un cambio, recarga con Cmd+Mayús+R. La URL antigua https://patuflinx.github.io/patuapps-web/ redirige al dominio. Estado del despliegue: `gh run list --limit 3` o la pestaña Actions del repositorio.
 - Idioma de la web: español.
 - Tecnología: HTML, CSS y JS estáticos. No hay dependencias, `npm` ni paso de compilación.
 - Proyecto de KeBuy (la app): `../KeBuy`. Proyecto de KeMenjo: `../KeMenjo`. Proyecto de Mi Eléctrico: `../Mi Electrico`. Proyecto de Podcast Express: `../Podcast Express`. Proyecto de Abono Compartido: `../Abono Compartido`.
@@ -55,7 +55,7 @@ La cabecera y el pie se insertan en `<header data-site-header>` y `<footer data-
    La app aparece sola en la portada, en el pie de todas las páginas y en «Más apps» de las demás.
    Baja `upcoming` en 1 para mostrar un hueco de «Próxima app» menos (mínimo 0).
 4. **Pruébala** en local, en escritorio y en móvil (ver abajo).
-5. **Publica.** Haz commit y `git push` a `main`, y pide a Christian que ejecute `./publicar.sh` en Terminal.
+5. **Publica.** Haz commit y `git push` a `main`; en uno o dos minutos está en https://patuapps.es. Si tu entorno no puede ejecutar git en esta carpeta (iCloud), deja los archivos escritos y dale a Christian el comando para Terminal: `cd "$HOME/Library/Mobile Documents/com~apple~CloudDocs/Claude/PatuApps-web" && git add -A && git commit -m "<mensaje>" && git push`.
 
 Cuando una app salga en el App Store: pon `status: "live"` y su `appStoreUrl`. Los botones pasan a «Descárgala en el App Store».
 
@@ -84,7 +84,7 @@ Abre http://localhost:8765 y revisa el resultado a 1280 px y a 390 px de ancho.
 ## Pendiente
 
 - `contactEmail` es `hola@patuapps.es` (en `assets/js/apps.js`); todos los mailto lo leen de ahí.
-- Cuando patuapps.es funcione con HTTPS, cambia en App Store Connect las URL antiguas de GitHub Pages por las nuevas y decide si desactivar GitHub Pages.
+- Si en App Store Connect quedan URL antiguas de `patuflinx.github.io`, cámbialas por las de `patuapps.es` (las antiguas redirigen, pero conviene usar las definitivas). No desactives GitHub Pages: es lo que sirve la web.
 - URL para App Store Connect:
   - Privacidad de KeBuy: https://patuapps.es/kebuy/privacidad.html
   - Soporte de KeBuy: https://patuapps.es/kebuy/soporte.html

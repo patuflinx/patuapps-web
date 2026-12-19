@@ -1,6 +1,6 @@
 # Web de PatuApps
 
-Web estática (HTML, CSS y JS sin dependencias), publicada en https://patuapps.es. Cada push a `main` la sube por FTP al hosting con la GitHub Action `.github/workflows/deploy-ftp.yml`; los datos del FTP van en los secretos del repositorio.
+Web estática (HTML, CSS y JS sin dependencias), publicada en https://patuapps.es. Está alojada en GitHub Pages: cada `git push` a `main` la publica sola en uno o dos minutos (el dominio se define en el archivo `CNAME`). No hay FTP ni paso de compilación.
 
 ## Estructura
 
