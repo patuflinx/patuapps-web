@@ -2,6 +2,76 @@
   "version": 1,
   "avisos": [
     {
+      "id": "navidad-2026-2",
+      "activo": true,
+      "apps": [
+        "*"
+      ],
+      "plataformas": [
+        "ios",
+        "macos"
+      ],
+      "desde": "2026-12-24",
+      "hasta": "2027-01-06",
+      "frecuencia": "una_vez",
+      "emoji": "🎄",
+      "titulo": "¡Felices fiestas!",
+      "texto": "Gracias por usar mis apps. Que tengas una feliz Navidad y un gran 2027.",
+      "color": "#C62828",
+      "animacion": "nieve",
+      "duracion": 8,
+      "traducciones": {
+        "ca": {
+          "titulo": "Bones festes!",
+          "texto": "Gràcies per fer servir les meves apps. Que tinguis un bon Nadal i un gran 2027."
+        },
+        "en": {
+          "titulo": "Happy holidays!",
+          "texto": "Thank you for using my apps. Have a merry Christmas and a great 2027."
+        },
+        "pt-BR": {
+          "titulo": "Boas festas!",
+          "texto": "Obrigado por usar meus apps. Tenha um feliz Natal e um ótimo 2027."
+        },
+        "pt-PT": {
+          "titulo": "Boas festas!",
+          "texto": "Obrigado por usares as minhas apps. Desejo-te um feliz Natal e um excelente 2027."
+        },
+        "zh-Hans": {
+          "titulo": "节日快乐！",
+          "texto": "感谢你使用我的应用。祝你圣诞快乐，2027 年一切顺利。"
+        },
+        "fr": {
+          "titulo": "Joyeuses fêtes !",
+          "texto": "Merci d’utiliser mes apps. Joyeux Noël et excellente année 2027."
+        },
+        "de": {
+          "titulo": "Frohe Festtage!",
+          "texto": "Danke, dass du meine Apps nutzt. Frohe Weihnachten und ein tolles Jahr 2027."
+        },
+        "it": {
+          "titulo": "Buone feste!",
+          "texto": "Grazie per aver scelto le mie app. Ti auguro un buon Natale e uno splendido 2027."
+        },
+        "nl": {
+          "titulo": "Fijne feestdagen!",
+          "texto": "Bedankt voor het gebruiken van mijn apps. Een vrolijk kerstfeest en een geweldig 2027."
+        },
+        "ru": {
+          "titulo": "С праздниками!",
+          "texto": "Спасибо, что пользуетесь моими приложениями. Счастливого Рождества и отличного 2027 года."
+        },
+        "ja": {
+          "titulo": "ハッピーホリデー！",
+          "texto": "いつもアプリをご利用いただきありがとうございます。楽しいクリスマスと素晴らしい2027年をお過ごしください。"
+        },
+        "ko": {
+          "titulo": "즐거운 연말 보내세요!",
+          "texto": "제 앱을 사용해 주셔서 감사합니다. 즐거운 크리스마스와 멋진 2027년 보내세요."
+        }
+      }
+    },
+    {
       "id": "navidad-2026",
       "activo": true,
       "apps": [
